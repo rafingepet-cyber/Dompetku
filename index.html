@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dompetku by Rafi YQ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo"><i class="fas fa-wallet"></i><span>Dompetku</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#wallet">Dompet</a></li>
+                <li><a href="#services">Jasa</a></li>
+                <li><a href="#order">Pesan</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Dompetku by <span class="gradient-text">Rafi YQ</span></h1>
+                <p class="hero-subtitle">Solusi dompet digital simpel + jasa pembuatan website & bot profesional.</p>
+                <div class="hero-buttons">
+                    <a href="#wallet" class="btn btn-primary"><i class="fas fa-wallet"></i> Coba Dompet</a>
+                    <a href="#services" class="btn btn-outline">Lihat Jasa</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card hero-card">
+                    <div class="card-header"><i class="fas fa-credit-card"></i><span>Dompetku Card</span></div>
+                    <div class="card-balance"><small>Total Saldo</small><h2 id="hero-balance">Rp 0</h2></div>
+                    <div class="card-footer"><span>**** **** **** 8921</span><span>Rafi YQ</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+    <section id="wallet" class="wallet-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dompet <span class="gradient-text">Digital</span></h2>
+                <p>Nabung dan tarik uang dengan mudah. Saldo tersimpan aman di server.</p>
+            </div>
+            <div class="wallet-grid">
+                <div class="glass-card balance-card">
+                    <div class="balance-icon"><i class="fas fa-wallet"></i></div>
+                    <div class="balance-info"><small>Saldo Saat Ini</small><h1 id="main-balance">Rp 0</h1></div>
+                </div>
+                <div class="wallet-actions">
+                    <button class="action-btn btn-nabung" onclick="openModal('nabung')"><i class="fas fa-arrow-down"></i><span>Nabung</span></button>
+                    <button class="action-btn btn-tarik" onclick="openModal('tarik')"><i class="fas fa-arrow-up"></i><span>Tarik</span></button>
+                </div>
+                <div class="glass-card history-card">
+                    <h3><i class="fas fa-history"></i> Riwayat Transaksi</h3>
+                    <div id="transaction-list" class="transaction-list"><div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Memuat...</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header"><h2>Jasa <span class="gradient-text">Profesional</span></h2><p>Pilih jasa yang kamu butuhkan. Harga transparan.</p></div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-code"></i></div>
+                    <h3>Pembuatan Website</h3>
+                    <p>Landing page, company profile, portfolio. Responsive & SEO-friendly.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Desain Modern</li>
+                        <li><i class="fas fa-check"></i> Responsive Mobile</li>
+                        <li><i class="fas fa-check"></i> Animasi Interaktif</li>
+                        <li><i class="fas fa-check"></i> Revisi 2x</li>
+                    </ul>
+                    <div class="price-tag">Start from <strong>Rp 25.000</strong></div>
+                    <button class="btn btn-service" onclick="selectService('website')">Pilih Jasa</button>
+                </div>
+                <div class="service-card featured">
+                    <div class="badge">Populer</div>
+                    <div class="service-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Pembuatan Bot</h3>
+                    <p>Bot Telegram, Discord, atau WhatsApp untuk automasi bisnis.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Auto-Reply Cepat</li>
+                        <li><i class="fas fa-check"></i> Command Custom</li>
+                        <li><i class="fas fa-check"></i> Panel Admin</li>
+                        <li><i class="fas fa-check"></i> Hosting 1 Bulan</li>
+                    </ul>
+                    <div class="price-tag">Start from <strong>Rp 25.000</strong></div>
+                    <button class="btn btn-service" onclick="selectService('bot')">Pilih Jasa</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="order-section">
+        <div class="container">
+            <div class="section-header"><h2>Form <span class="gradient-text">Pemesanan</span></h2><p>Isi form untuk memesan jasa.</p></div>
+            <div class="order-form-container">
+                <form id="orderForm" class="glass-card order-form">
+                    <div class="form-group"><label><i class="fas fa-user"></i> Nama Lengkap</label><input type="text" id="orderName" required></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> Nomor WhatsApp</label><input type="tel" id="orderPhone" placeholder="08xxxxxxxxxx" required></div>
+                    <div class="form-group"><label><i class="fas fa-briefcase"></i> Jasa</label>
+                        <select id="orderService" required>
+                            <option value="">-- Pilih Jasa --</option>
+                            <option value="Website Basic - Rp 25.000">Website Basic - Rp 25.000</option>
+                            <option value="Website Premium - Rp 50.000">Website Premium - Rp 50.000</option>
+                            <option value="Bot Basic - Rp 25.000">Bot Basic - Rp 25.000</option>
+                            <option value="Bot Premium - Rp 50.000">Bot Premium - Rp 50.000</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label><i class="fas fa-comment"></i> Detail</label><textarea id="orderDetail" rows="4" required></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Kirim</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand"><i class="fas fa-wallet"></i><span>Dompetku by Rafi YQ</span></div>
+                <p>Dompet digital + jasa pembuatan website & bot profesional.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom"><p> 2026 Dompetku by Rafi YQ. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Transaksi</h3>
+            <div class="form-group"><label>Jumlah (Rp)</label><input type="number" id="modal-amount" min="1"></div>
+            <div class="form-group"><label>Keterangan</label><input type="text" id="modal-desc"></div>
+            <button id="modal-confirm" class="btn btn-primary btn-block">Konfirmasi</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>
